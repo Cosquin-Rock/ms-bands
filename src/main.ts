@@ -1,14 +1,15 @@
 import { NestFactory } from '@nestjs/core';
 import { Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  const port = Number(process.env.PORT ?? 3000);
+  const config = app.get(ConfigService);
+  const port = config.get<number>('port', 3000);
 
-  // Habilitar CORS para permitir llamadas desde el frontend
   app.enableCors({
-    origin: process.env.CORS_ORIGIN || '*',
+    origin: config.get<string>('cors.origin', '*'),
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     allowedHeaders: 'Content-Type, Accept, Authorization',
     credentials: true,
