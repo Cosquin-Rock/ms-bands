@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "MS Bands API",
+    "description": "Colección con todos los endpoints del microservicio ms-bands",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Bands",
+      "item": [
+        {
+          "name": "GET - Obtener bands (generalBands)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/getBands",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "getBands"]
+            },
+            "description": "Obtiene todas las bands de la colección generalBands en MongoDB."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Band By Person",
+      "item": [
+        {
+          "name": "POST - Guardar bands por persona (IP)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bands\": [\n    {\n      \"id\": 9,\n      \"title\": \"LOUTA\",\n      \"description\": \"\",\n      \"startDate\": \"2026-02-16T00:50:00Z\",\n      \"endDate\": \"2026-02-16T01:50:00Z\",\n      \"color\": \"#3788d8\",\n      \"allDay\": false,\n      \"location\": \"Sur\",\n      \"attendees\": [],\n      \"status\": \"confirmed\",\n      \"createdAt\": \"2026-02-01T12:00:00Z\",\n      \"updatedAt\": \"2026-02-01T12:00:00Z\",\n      \"selected\": true\n    }\n  ],\n  \"person\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bandByPerson",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bandByPerson"]
+            },
+            "description": "Guarda bands en la colección bandByPerson. El campo 'person' se reemplaza por la IP del cliente."
+          }
+        },
+        {
+          "name": "GET - Obtener por person (IP del cliente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bandByPerson",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bandByPerson"]
+            },
+            "description": "Obtiene los documentos guardados para la IP del cliente que hace la petición (no envía query person)."
+          }
+        },
+        {
+          "name": "GET - Obtener por person (query)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bandByPerson?person=127.0.0.1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bandByPerson"],
+              "query": [
+                {
+                  "key": "person",
+                  "value": "127.0.0.1",
+                  "description": "IP o identificador de persona (clave de búsqueda en MongoDB)"
+                }
+              ]
+            },
+            "description": "Obtiene los documentos guardados para un person específico (ej: IP)."
+          }
+        }
+      ]
+    }
+  ]
+}
